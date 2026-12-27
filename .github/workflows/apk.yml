@@ -11,6 +11,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.11.1' }
       - run: gradle --no-daemon assembleDebug lintDebug
-      - run: cp build/outputs/apk/debug/*.apk PDFChrome.apk && sha256sum PDFChrome.apk
+      - if: failure()
+        run: cat build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
+      - run: cp build/outputs/apk/debug/*.apk PDFChrome.apk
+      - run: |
+          B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          unzip -o -q PDFChrome.apk 'classes*.dex' -d dex
+          grep -qa 'Lbr/marconi/pdfchrome/PonteActivity;' dex/*.dex
+          $B/apksigner verify --print-certs PDFChrome.apk
+          $B/aapt2 dump badging PDFChrome.apk
+          sha256sum PDFChrome.apk
       - run: gh release create "v0.1-${{ github.run_number }}" PDFChrome.apk --title "PDFChrome 0.1 (${{ github.run_number }})" --notes "Versão de teste."
         env: { GH_TOKEN: '${{ github.token }}' }
