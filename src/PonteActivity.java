@@ -37,7 +37,7 @@ public class PonteActivity extends Activity {
             long limite = System.currentTimeMillis() - 24L * 3600 * 1000;
             if (velhos != null) for (File v : velhos) if (v.lastModified() < limite) v.delete();
             copia = File.createTempFile("doc", ".pdf", dir);
-            try (InputStream in = getContentResolver().openInputStream(u); OutputStream out = new FileOutputStream(copia)) { in.transferTo(out); }
+            try (InputStream in = getContentResolver().openInputStream(u); OutputStream out = new FileOutputStream(copia)) { android.os.FileUtils.copy(in, out); }
             if (copia.length() == 0) throw new java.io.IOException("vazio");
             servidor = new Servidor(copia, nome(u));
             runOnUiThread(this::abrir);
