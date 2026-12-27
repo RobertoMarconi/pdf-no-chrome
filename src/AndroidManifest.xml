@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Exigida pelo Android até para o endereço interno 127.0.0.1. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <queries><package android:name="com.android.chrome" /></queries>
+    <application android:label="PDFChrome" android:icon="@drawable/icone" android:allowBackup="false">
+        <activity android:name=".PonteActivity" android:exported="true" android:excludeFromRecents="true"
+            android:noHistory="false" android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="application/pdf" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/pdf" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
